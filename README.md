@@ -15,14 +15,14 @@ Four sampled guitars for the browser and for Cubase, on one engine: two acoustic
 
 ## Listen
 
-Am, F, C, G at 90 BPM, strummed down, down, up, up, down, up, then C. Rendered by the page's own engine with every setting at its default; nothing added after.
+Click to play in the browser. Am, F, C, G at 90 BPM, strummed down, down, up, up, down, up, then C. Rendered by the page's own engine with every setting at its default; nothing added after.
 
 | Guitar | |
 |---|---|
-| Steel | [strum-steel.mp3](docs/audio/strum-steel.mp3) |
-| Nylon | [strum-nylon.mp3](docs/audio/strum-nylon.mp3) |
-| Strat, middle + neck pickups, dry | [strum-strat.mp3](docs/audio/strum-strat.mp3) |
-| Emily, dry | [strum-emily.mp3](docs/audio/strum-emily.mp3) |
+| Steel | [strum-steel.mp3](https://raw.githubusercontent.com/fannshinnmiinndexi-hub/knifty-guitar/main/docs/audio/strum-steel.mp3) |
+| Nylon | [strum-nylon.mp3](https://raw.githubusercontent.com/fannshinnmiinndexi-hub/knifty-guitar/main/docs/audio/strum-nylon.mp3) |
+| Strat, middle + neck pickups, dry | [strum-strat.mp3](https://raw.githubusercontent.com/fannshinnmiinndexi-hub/knifty-guitar/main/docs/audio/strum-strat.mp3) |
+| Emily, dry | [strum-emily.mp3](https://raw.githubusercontent.com/fannshinnmiinndexi-hub/knifty-guitar/main/docs/audio/strum-emily.mp3) |
 
 The same pattern as a MIDI file for the plugin: `examples/guitar-example.mid`.
 
