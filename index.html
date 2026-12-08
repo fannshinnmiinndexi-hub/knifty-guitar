@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guitar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div>
+      <h1><span id="title">Guitar</span> <small id="variant-name"></small></h1>
+      <p class="sub" id="tagline">&nbsp;</p>
+    </div>
+    <div class="status">
+      <span id="wake" class="pill warn" hidden>Click or press a key to wake the guitar</span>
+      <span id="load" class="pill">Loading…</span>
+      <button id="midi" class="ghost" type="button">Connect MIDI</button>
+    </div>
+  </header>
+
+  <div class="row guitars">
+    <div class="seg" id="guitar" aria-label="Guitar"></div>
+    <label id="variant-label" hidden>Pickup <span class="seg small" id="variant"></span></label>
+  </div>
+
+  <div class="stage">
+    <canvas id="neck" aria-label="Guitar neck"></canvas>
+    <div class="readout"><span id="readout">&nbsp;</span></div>
+  </div>
+
+  <div class="row modes">
+    <div class="seg" id="mode" role="tablist">
+      <button type="button" data-v="chords" class="on">Chords</button>
+      <button type="button" data-v="melody">Melody</button>
+    </div>
+    <span class="hint"><kbd>Tab</kbd> switches</span>
+  </div>
+
+  <section id="panel-chords" class="panel">
+    <div class="row">
+      <label>Key <select id="key"></select></label>
+      <label class="check"><input type="checkbox" id="sevenths"> Sevenths</label>
+      <label class="check"><input type="checkbox" id="autostrum" checked> Strum when the chord changes</label>
+      <label>Capo <span class="stepper"><button type="button" id="capo-down">−</button><output id="capo">0</output><button type="button" id="capo-up">+</button></span></label>
+      <label>Any chord <input type="text" id="any" placeholder="Cmaj9  F#m11  D/F#" spellcheck="false" autocomplete="off" aria-label="Type any chord name and press Enter"></label>
+      <button type="button" id="make" class="ghost" title="Make your own chord: click the strings on the neck, then keep it">Make a chord</button>
+    </div>
+    <div class="maker" id="maker" hidden>
+      <span>Click a string at a fret to put a finger there; click it again to leave the string out, left of the nut for open.</span>
+      <input type="text" id="mine-name" placeholder="Name" spellcheck="false" autocomplete="off" aria-label="Name of your chord">
+      <button type="button" id="mine-save">Keep</button>
+      <button type="button" id="mine-cancel" class="ghost">Cancel</button>
+    </div>
+    <div class="pads" id="pads"></div>
+    <div class="pads mine" id="mine" hidden></div>
+    <div class="keys" id="keys-chords">
+      <div class="keys-grid">
+        <span></span><span class="head">strings 6 → 1</span><span class="head">strum ↓ ↑ muted</span>
+        <span class="lab">hard</span>
+        <span><kbd data-code="KeyQ">Q</kbd><kbd data-code="KeyW">W</kbd><kbd data-code="KeyE">E</kbd><kbd data-code="KeyR">R</kbd><kbd data-code="KeyT">T</kbd><kbd data-code="KeyY">Y</kbd></span>
+        <span><kbd data-code="KeyU">U</kbd><kbd data-code="KeyI">I</kbd><kbd data-code="KeyO">O</kbd></span>
+        <span class="lab">medium</span>
+        <span><kbd data-code="KeyA">A</kbd><kbd data-code="KeyS">S</kbd><kbd data-code="KeyD">D</kbd><kbd data-code="KeyF">F</kbd><kbd data-code="KeyG">G</kbd><kbd data-code="KeyH">H</kbd></span>
+        <span><kbd data-code="KeyJ">J</kbd><kbd data-code="KeyK">K</kbd><kbd data-code="KeyL">L</kbd></span>
+        <span class="lab">soft</span>
+        <span><kbd data-code="KeyZ">Z</kbd><kbd data-code="KeyX">X</kbd><kbd data-code="KeyC">C</kbd><kbd data-code="KeyV">V</kbd><kbd data-code="KeyB">B</kbd><kbd data-code="KeyN">N</kbd></span>
+        <span><kbd data-code="KeyM">M</kbd><kbd data-code="Comma">,</kbd><kbd data-code="Period">.</kbd></span>
+      </div>
+      <p class="hint">Any other chord: type its name in the box and press <kbd>Enter</kbd>. Left hand: <kbd>1</kbd>–<kbd>0</kbd> hold a chord. Right hand: the three rows play hard, medium and soft. <kbd data-code="Space">Space</kbd> damps the strings. Hold <kbd data-code="ShiftLeft">Shift</kbd> for palm mute.</p>
+      <p class="hint"><strong>MIDI keyboard, or a track in your DAW.</strong> Below middle C (note 60) hold any chord: the hand finds a shape for it and keeps it until the next one. From middle C up the keys strum it. <b>C</b> down, <b>D</b> up. <b>E</b> <b>F</b> the same on the top three strings. <b>G</b> <b>A</b> muted. <b>B</b> stops the strings. <b>C♯</b> <b>D♯</b> palm-muted down and up. <b>F♯</b> <b>G♯</b> the bass string and the one above it. The next octave, <b>C</b> to <b>A</b>, picks strings 6 to 1. A strum rings while its key is held; the pedal lets it ring on.</p>
+    </div>
+  </section>
+
+  <section id="panel-melody" class="panel" hidden>
+    <div class="row">
+      <label>Position <span class="stepper"><button type="button" id="pos-down">←</button><output id="pos">1</output><button type="button" id="pos-up">→</button></span></label>
+      <label class="check"><input type="checkbox" id="openfirst"> Open strings first</label>
+      <label>Octave <span class="stepper"><button type="button" id="oct-down">−</button><output id="oct">C3</output><button type="button" id="oct-up">+</button></span></label>
+      <label>Legato
+        <span class="seg small" id="legato">
+          <button type="button" data-v="hammer" class="on">Hammer</button>
+          <button type="button" data-v="slide">Slide</button>
+          <button type="button" data-v="off">Off</button>
+        </span>
+      </label>
+    </div>
+    <div class="piano" id="piano"></div>
+    <p class="hint">The hand picks the string and fret; the same pitch sounds different higher up the neck, so move the position with <kbd data-code="ArrowLeft">←</kbd> <kbd data-code="ArrowRight">→</kbd>. Overlap two notes to hammer on, pull off or slide. Hold <kbd data-code="Space">Space</kbd> to let notes ring, <kbd data-code="ShiftLeft">Shift</kbd> for palm mute. <kbd data-code="Minus">−</kbd> <kbd data-code="Equal">=</kbd> change octave.</p>
+  </section>
+
+  <section class="panel sound">
+    <div class="row">
+      <label class="check"><input type="checkbox" id="palm"> Palm mute</label>
+      <label class="check"><input type="checkbox" id="ring"> Let ring</label>
+      <label class="check"><input type="checkbox" id="double"> Double (two guitars, left and right)</label>
+      <label>Takes
+        <span class="seg small" id="cycle">
+          <button type="button" data-v="each" class="on">Cycle</button>
+          <button type="button" data-v="random">Random</button>
+          <button type="button" data-v="off">One</button>
+        </span>
+      </label>
+    </div>
+    <div class="row sliders">
+      <label>Touch <input type="range" id="touch" min="10" max="127" value="84"><output id="touch-out">medium</output></label>
+      <label>Strum time <input type="range" id="strum" min="8" max="110" value="34"><output id="strum-out">34 ms</output></label>
+      <label id="room-label">Room <input type="range" id="room" min="0" max="60" value="22"></label>
+      <label id="resonance-label">Resonance <input type="range" id="resonance" min="0" max="100" value="25"></label>
+      <label>Volume <input type="range" id="volume" min="0" max="140" value="90"></label>
+      <span id="dry" class="dry" hidden>Dry: the pickup signal only. Amp and effects are yours to add.</span>
+    </div>
+  </section>
+
+  <footer>
+    <p id="about"></p>
+    <p class="hint" id="credit"></p>
+  </footer>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

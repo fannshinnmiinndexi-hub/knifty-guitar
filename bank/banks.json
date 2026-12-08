@@ -1,0 +1,40 @@
+[
+ {
+  "id": "steel",
+  "name": "Steel"
+ },
+ {
+  "id": "nylon",
+  "name": "Nylon"
+ },
+ {
+  "id": "strat-bridge",
+  "name": "Strat",
+  "variant": "Bridge"
+ },
+ {
+  "id": "strat-bridge-middle",
+  "name": "Strat",
+  "variant": "Bridge + middle"
+ },
+ {
+  "id": "strat-middle",
+  "name": "Strat",
+  "variant": "Middle"
+ },
+ {
+  "id": "strat-middle-neck",
+  "name": "Strat",
+  "variant": "Middle + neck"
+ },
+ {
+  "id": "strat-neck",
+  "name": "Strat",
+  "variant": "Neck",
+  "isDefault": true
+ },
+ {
+  "id": "emily",
+  "name": "Emily"
+ }
+]
