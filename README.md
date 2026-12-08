@@ -1,11 +1,39 @@
 # Knifty Guitar
 
-Four sampled guitars for the browser, on one engine: two acoustic, two electric recorded direct. The samples are laid out the way Ample Guitar lays its own out; the engine and the page are by Claude.
+<p>
+  <a href="https://github.com/fannshinnmiinndexi-hub/knifty-guitar/releases/latest"><img alt="Version 1.5.0" src="https://img.shields.io/badge/version-1.5.0-d97757?style=flat-square"></a>
+  <img alt="VST3, Windows x64" src="https://img.shields.io/badge/VST3-Windows%20x64-3b82c4?style=flat-square">
+  <img alt="Plays in the browser" src="https://img.shields.io/badge/browser-Chrome%20%7C%20Edge-3a9f6b?style=flat-square">
+  <img alt="Royalty-free samples" src="https://img.shields.io/badge/samples-royalty--free-3a9f6b?style=flat-square">
+  <a href="https://claude.com/claude-code"><img alt="Built with Claude Code" src="https://img.shields.io/badge/built%20with-Claude%20Code-d97757?style=flat-square"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-7a7870?style=flat-square"></a>
+</p>
+
+Four sampled guitars for the browser and for Cubase, on one engine: two acoustic, two electric recorded direct. The samples are laid out the way Ample Guitar lays its own out; the engine and the page are by Claude.
+
+<img alt="The Steel guitar on the page: a G chord held on the neck, and the chord pads of C major below it" src="docs/images/hero.png">
+
+## Listen
+
+Am, F, C, G at 90 BPM, strummed down, down, up, up, down, up, then C. Rendered by the page's own engine with every setting at its default; nothing added after.
+
+| Guitar | |
+|---|---|
+| Steel | [strum-steel.mp3](docs/audio/strum-steel.mp3) |
+| Nylon | [strum-nylon.mp3](docs/audio/strum-nylon.mp3) |
+| Strat, middle + neck pickups, dry | [strum-strat.mp3](docs/audio/strum-strat.mp3) |
+| Emily, dry | [strum-emily.mp3](docs/audio/strum-emily.mp3) |
+
+The same pattern as a MIDI file for the plugin: `examples/guitar-example.mid`.
+
+## Get it
+
+- **Plugin for Cubase** (VST3, Windows 64-bit): download `KniftyGuitar-v1.5.0-win64.zip` from [the latest release](https://github.com/fannshinnmiinndexi-hub/knifty-guitar/releases/latest), unzip, and put `KniftyGuitar.vst3` in your VST3 folder. More in [`vst3/README.md`](vst3/README.md).
+- **In the browser**: clone this repository and follow Play below.
 
 ## Play
 
 Double-click `play.cmd`, or run `node tools/serve.mjs` and open http://127.0.0.1:8830/.
-In Work, start the server named `guitar`.
 
 The page needs the server: a browser will not load samples from `file://`.
 Choose the guitar at the top of the page. `?bank=emily` in the address opens one directly; the page remembers the last one.
@@ -18,6 +46,13 @@ Choose the guitar at the top of the page. `?bank=emily` in the address opens one
 | Nylon | `bank/nylon` | 6 strings × 20 places × 3 dynamics, 339 recordings | University of Iowa MIS, free for any use |
 | Strat | `bank/strat-*` | 6 strings × 23 places, one touch, for each of the five pickup positions, 137 or 138 recordings each | EGFxSet clean tones, CC BY 4.0 |
 | Emily | `bank/emily` | every minor third × 4 dynamics × 3 takes, 204 recordings, not per string | Karoryfer Emilyguitar, CC0 |
+
+<table>
+<tr><td><img alt="Nylon, with Am9 typed into the Any chord box and placed on the neck" src="docs/images/nylon.png"></td><td><img alt="Strat on the bridge pickup, with the five pickup positions and an E7#9 on the neck" src="docs/images/strat.png"></td></tr>
+<tr><td align="center">Nylon: Am9</td><td align="center">Strat, bridge pickup: E7#9</td></tr>
+<tr><td><img alt="Emily, with D/F# on the neck" src="docs/images/emily.png"></td><td></td></tr>
+<tr><td align="center">Emily: D/F#</td><td></td></tr>
+</table>
 
 The electric guitars are dry: the pickup signal as recorded, into the audio interface. The engine adds no room, no resonance and no stereo spread to them, and takes its safety limiter out of their path: the self-test checks that halving the volume gives exactly half the signal. Amp and effects belong to whatever comes after.
 
@@ -54,6 +89,8 @@ Chords mode holds one chord in the left hand and strums it with the right. There
 - a MIDI keyboard, or a MIDI track sent to the page. The keyboard is split at middle C (note 60; Cubase calls it C3). Below it, the notes you hold are the chord and the lowest one is the bass. The chord stays until the next one.
 
 From middle C up, the keys strum:
+
+<img alt="The MIDI keyboard: below C3 hold a chord; C3 to B3 strum it (down, up, top three strings, muted, stop; palm-muted, bass string and next string on the black keys); C4 to A4 pick strings 6 to 1" src="docs/images/midi-keys.svg">
 
 | Key | What it does |
 |---|---|
