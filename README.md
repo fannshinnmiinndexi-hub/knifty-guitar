@@ -9,7 +9,7 @@
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-7a7870?style=flat-square"></a>
 </p>
 
-Four sampled guitars for the browser and for Cubase, on one engine: two acoustic, two electric recorded direct. The samples are laid out the way Ample Guitar lays its own out; the engine and the page are by Claude. Its sister, [Knifty Harmonies](https://github.com/fannshinnmiinndexi-hub/knifty-harmonies), sings the chords you hold in your own voice.
+Four sampled guitars for the browser and for Cubase, on one engine: two acoustic, two electric recorded direct. The samples are laid out the way Ample Guitar lays its own out; the engine and the page are by Claude. Its sister, [Knifty Harmonies](https://github.com/fannshinnmiinndexi-hub/knifty-harmonies), sings the chords you hold in your own voice, and [Knifty Drums](https://github.com/fannshinnmiinndexi-hub/knifty-drums) makes every drum from sliders and a seed.
 
 <img alt="The Steel guitar on the page: a G chord held on the neck, and the chord pads of C major below it" src="docs/images/hero.png">
 
